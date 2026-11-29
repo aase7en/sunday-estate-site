@@ -1,0 +1,2 @@
+const s=n=>{const e=String(n);return/[",\n\r]/.test(e)?`"${e.replace(/"/g,'""')}"`:e};function a(n,e){return`\uFEFF${[n.map(s).join(","),...e.map(o=>o.map(s).join(","))].join(`\r
+`)}`}function l(n,e,c){const o=new Blob([a(e,c)],{type:"text/csv;charset=utf-8"}),r=URL.createObjectURL(o),t=document.createElement("a");t.href=r,t.download=n,document.body.appendChild(t),t.click(),t.remove(),URL.revokeObjectURL(r)}export{l as d};
