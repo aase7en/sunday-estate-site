@@ -97,6 +97,7 @@ p { margin: 0; }
   border-radius: 1.05rem; background: var(--surface); box-shadow: 0 16px 44px var(--shadow); }
 .stage-copy { padding: clamp(1.1rem, 3vw, 2.25rem); }
 .stage-copy p { max-width: 34ch; }
+.stage-copy .sample-note { margin-top: .65rem; font-size: .875rem; }
 .action { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem; margin-top: 1.2rem;
   padding: .5rem .9rem; border-radius: .68rem; background: var(--active); color: var(--active-ink);
   font-weight: 600; text-decoration: none; }
