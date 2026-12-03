@@ -21,13 +21,14 @@
     <header class="hero">
       <span class="demo-label">ข้อมูลจำลอง</span>
       <h1>หนังสือเตือนไถ่ถอน</h1>
-      <p>ไล่ดูหน้าจอศูนย์เอกสาร ตั้งแต่ตรวจข้อมูลสัญญาจนถึงเก็บและดาวน์โหลด PDF ฉบับอนุมัติภายใน</p>
+      <p>ไล่ดูหน้าจอศูนย์เอกสาร ตั้งแต่ตรวจข้อมูลสัญญา เก็บ PDF ฉบับอนุมัติ ไปจนถึงตรวจข้อมูลล่าสุดก่อนเตรียมออกหนังสือ</p>
     </header>
     <nav class="steps" aria-label="ขั้นตอนเอกสาร">
       <a href="#facts"><span>01</span> ตรวจข้อมูล</a>
       <a href="#submit"><span>02</span> ส่งตรวจ</a>
       <a href="#review"><span>03</span> อนุมัติ</a>
       <a href="#archive"><span>04</span> เก็บ PDF</a>
+      <a href="#preflight"><span>05</span> ตรวจก่อนออก</a>
     </nav>
     <p id="position" class="sr-only" role="status"></p>
     <section class="stage" id="facts" aria-labelledby="facts-title">
@@ -78,11 +79,28 @@
         <p>ครั้งแรกให้ยืนยันจัดเก็บ จากนั้นระบบดาวน์โหลดไฟล์ฉบับเดิมและตรวจความถูกต้องก่อนส่งให้บัญชีที่มีสิทธิ์</p>
         <p class="sample-note">PDF ตัวอย่างใช้ข้อมูลจำลองอีกชุดหนึ่ง</p>
         <a class="action" href="assets/approved-sample.pdf" download>ดาวน์โหลด PDF ตัวอย่าง <span aria-hidden="true">↓</span></a>
+        <a class="action" href="#preflight">ต่อไป · ตรวจข้อมูลล่าสุด <span aria-hidden="true">→</span></a>
       </div>
       <figure>
         <a href="assets/archive-1280.png" aria-label="เปิดภาพคลัง PDF ขนาดเต็ม">
           <picture><source media="(min-width: 760px)" srcset="assets/archive-1280.png">
             <img src="assets/archive-390.png" alt="หน้าจอทดสอบแสดงเวลาจัดเก็บและปุ่มดาวน์โหลด PDF ฉบับอนุมัติ" loading="lazy"></picture>
+        </a>
+        <figcaption>หน้าจอทดสอบ · แตะภาพเพื่อดูขนาดเต็ม</figcaption>
+      </figure>
+    </section>
+    <section class="stage" id="preflight" aria-labelledby="preflight-title">
+      <div class="stage-copy">
+        <span class="role">ผู้ดูแล</span>
+        <h2 id="preflight-title">ตรวจข้อมูลก่อนเตรียมออกหนังสือ</h2>
+        <p>กดตรวจข้อมูลล่าสุดเพื่อเทียบเงื่อนไขสัญญา ยอดไถ่ตามวันที่ในร่าง รุ่นแม่แบบ และสถานะไฟล์ที่เก็บไว้</p>
+        <p>ในตัวอย่างนี้มี PDF อยู่ในคลังแล้ว แต่ข้อมูลสัญญาเปลี่ยน ผู้ดูแลจึงต้องกลับไปตรวจร่างใหม่ ก่อนออกหนังสือยังต้องยืนยันผู้รับ ที่อยู่ และกำหนดการส่ง</p>
+        <a class="action" href="#archive"><span aria-hidden="true">←</span> กลับไปดูคลัง PDF</a>
+      </div>
+      <figure>
+        <a href="assets/preflight-1280.png" aria-label="เปิดภาพหน้าตรวจก่อนออกหนังสือขนาดเต็ม">
+          <picture><source media="(min-width: 760px)" srcset="assets/preflight-1280.png">
+            <img src="assets/preflight-390.png" alt="หน้าจอทดสอบแสดงเวลาตรวจ ข้อมูลสัญญาที่ต้องตรวจใหม่ แม่แบบที่ยังใช้ได้ และไฟล์ PDF ที่เก็บแล้ว" loading="lazy"></picture>
         </a>
         <figcaption>หน้าจอทดสอบ · แตะภาพเพื่อดูขนาดเต็ม</figcaption>
       </figure>
