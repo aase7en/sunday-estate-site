@@ -90,7 +90,6 @@ p { margin: 0; }
   border: 1px solid var(--line); border-radius: .7rem; background: var(--surface);
   color: var(--text); text-decoration: none; font-weight: 600; overflow-wrap: anywhere;
 }
-.steps a:last-child { grid-column: 1 / -1; }
 .steps a span { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .steps a[aria-current="step"] { background: var(--tint); border-color: var(--active); color: var(--active); }
 .steps a[aria-current="step"] span { color: inherit; }
@@ -110,8 +109,7 @@ figcaption { margin-top: .55rem; font-size: .83rem; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; padding-block: .7rem 2rem; font-size: .9rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 760px) {
-  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .65rem; }
-  .steps a:last-child { grid-column: auto; }
+  .steps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .65rem; }
   .steps a { padding-inline: .9rem; }
   .stage { grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.5fr); align-items: stretch; }
   figure { border-top: 0; border-left: 1px solid var(--line); }
