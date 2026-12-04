@@ -21,7 +21,7 @@
     <header class="hero">
       <span class="demo-label">ข้อมูลจำลอง</span>
       <h1>หนังสือเตือนไถ่ถอน</h1>
-      <p>ไล่ดูหน้าจอศูนย์เอกสาร ตั้งแต่ตรวจข้อมูลสัญญา เก็บ PDF ฉบับอนุมัติ ไปจนถึงบันทึกการออกหนังสือในทะเบียน</p>
+      <p>ไล่ดูหน้าจอศูนย์เอกสาร ตั้งแต่ตรวจข้อมูลสัญญา เก็บ PDF ฉบับอนุมัติ ไปจนถึงบันทึกหลักฐานการส่ง</p>
     </header>
     <nav class="steps" aria-label="ขั้นตอนเอกสาร">
       <a href="#facts"><span>01</span> ตรวจข้อมูล</a>
@@ -33,6 +33,7 @@
       <a href="#relationship"><span>07</span> ผู้รับรายอื่น</a>
       <a href="#planning"><span>08</span> วางแผนวันส่ง</a>
       <a href="#issuance"><span>09</span> ทะเบียนออกหนังสือ</a>
+      <a href="#postal"><span>10</span> หลักฐานไปรษณีย์</a>
     </nav>
     <p id="position" class="sr-only" role="status"></p>
     <section class="stage" id="facts" aria-labelledby="facts-title">
@@ -166,12 +167,29 @@
         <h2 id="issuance-title">บันทึกการออกหนังสือในทะเบียนภายใน</h2>
         <p>หลังออกหนังสือแล้ว ผู้ดูแลกรอกวันที่ออก รหัสหลักฐาน และยืนยันว่าได้ตรวจเอกสารแนบ ระบบตรวจแผนวันส่งอีกครั้งก่อนบันทึก</p>
         <p>หนึ่งฉบับที่อนุมัติมีหนึ่งรายการในทะเบียน หากระบบยังยืนยันผลบันทึกไม่ได้ ให้เปิดทะเบียนดูรายการเดิมก่อนลองใหม่</p>
+        <a class="action" href="#postal">ต่อไป · หลักฐานไปรษณีย์ <span aria-hidden="true">→</span></a>
         <a class="action" href="#planning"><span aria-hidden="true">←</span> กลับไปวางแผนวันส่ง</a>
       </div>
       <figure>
         <a href="assets/issuance-1280.png" aria-label="เปิดภาพทะเบียนออกหนังสือขนาดเต็ม">
           <picture><source media="(min-width: 760px)" srcset="assets/issuance-1280.png">
             <img src="assets/issuance-390.png" alt="หน้าจอทดสอบแสดงวันที่ออกหนังสือ วันที่ส่งตามแผน และรหัสหลักฐานจำลองในทะเบียน" loading="lazy"></picture>
+        </a>
+        <figcaption>หน้าจอทดสอบ · แตะภาพเพื่อดูขนาดเต็ม</figcaption>
+      </figure>
+    </section>
+    <section class="stage" id="postal" aria-labelledby="postal-title">
+      <div class="stage-copy">
+        <span class="role">ผู้ดูแล</span>
+        <h2 id="postal-title">บันทึกหลักฐานฝากส่งและตอบรับ</h2>
+        <p>เมื่อฝากส่งแล้ว ให้เก็บวันที่ตามหลักฐาน เลขติดตาม และรหัสใบฝากส่ง เมื่อมีใบตอบรับหรือหลักฐานส่งคืน ให้บันทึกผลและรหัสหลักฐานอีกใบกับเลขติดตามเดิม</p>
+        <p>ตัวอย่างนี้เก็บวันฝากส่งจริงที่อยู่นอกช่วงในแผนเดิม จึงมีข้อความให้กลับไปตรวจหลักฐาน</p>
+        <a class="action" href="#issuance"><span aria-hidden="true">←</span> กลับไปทะเบียนออกหนังสือ</a>
+      </div>
+      <figure>
+        <a href="assets/postal-1280.png" aria-label="เปิดภาพหลักฐานฝากส่งขนาดเต็ม">
+          <picture><source media="(min-width: 760px)" srcset="assets/postal-1280.png">
+            <img src="assets/postal-390.png" alt="หน้าจอทดสอบแสดงเลขติดตาม วันฝากส่ง และหลักฐานตอบรับคนละรายการ" loading="lazy"></picture>
         </a>
         <figcaption>หน้าจอทดสอบ · แตะภาพเพื่อดูขนาดเต็ม</figcaption>
       </figure>
