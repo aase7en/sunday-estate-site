@@ -21,7 +21,7 @@
     <header class="hero">
       <span class="demo-label">ข้อมูลจำลอง</span>
       <h1>หนังสือเตือนไถ่ถอน</h1>
-      <p>ไล่ดูหน้าจอศูนย์เอกสาร ตั้งแต่ตรวจข้อมูลสัญญา เก็บ PDF ฉบับอนุมัติ ไปจนถึงวางแผนวันส่งภายใน</p>
+      <p>ไล่ดูหน้าจอศูนย์เอกสาร ตั้งแต่ตรวจข้อมูลสัญญา เก็บ PDF ฉบับอนุมัติ ไปจนถึงบันทึกการออกหนังสือในทะเบียน</p>
     </header>
     <nav class="steps" aria-label="ขั้นตอนเอกสาร">
       <a href="#facts"><span>01</span> ตรวจข้อมูล</a>
@@ -32,6 +32,7 @@
       <a href="#recipient"><span>06</span> ยืนยันผู้รับ</a>
       <a href="#relationship"><span>07</span> ผู้รับรายอื่น</a>
       <a href="#planning"><span>08</span> วางแผนวันส่ง</a>
+      <a href="#issuance"><span>09</span> ทะเบียนออกหนังสือ</a>
     </nav>
     <p id="position" class="sr-only" role="status"></p>
     <section class="stage" id="facts" aria-labelledby="facts-title">
@@ -148,12 +149,29 @@
         <h2 id="planning-title">วางแผนวันส่งภายใน</h2>
         <p>บันทึกช่วงวันที่ที่ผู้รับผิดชอบตรวจแล้ว เลือกวันที่วางแผนส่ง และใส่รหัสหลักฐาน ระบบผูกแผนกับร่างที่อนุมัติ PDF ที่เก็บไว้ และข้อมูลผู้รับที่ยืนยันแล้ว</p>
         <p>ถ้าข้อมูลผู้รับหรือเงื่อนไขของฉบับเปลี่ยน ระบบเก็บแผนเดิมไว้ให้ตรวจย้อนหลังและแสดงว่าต้องตรวจใหม่ ขั้นนี้เป็นการบันทึกแผนภายใน</p>
+        <a class="action" href="#issuance">ต่อไป · ทะเบียนออกหนังสือ <span aria-hidden="true">→</span></a>
         <a class="action" href="#relationship"><span aria-hidden="true">←</span> กลับไปตรวจผู้รับรายอื่น</a>
       </div>
       <figure>
         <a href="assets/planning-1280.png" aria-label="เปิดภาพหน้าวางแผนวันส่งขนาดเต็ม">
           <picture><source media="(min-width: 760px)" srcset="assets/planning-1280.png">
             <img src="assets/planning-390.png" alt="หน้าจอทดสอบแสดงวันครบกำหนดในร่าง ช่วงวันที่ที่ตรวจแล้ว วันที่วางแผนส่ง และรหัสหลักฐานจำลอง" loading="lazy"></picture>
+        </a>
+        <figcaption>หน้าจอทดสอบ · แตะภาพเพื่อดูขนาดเต็ม</figcaption>
+      </figure>
+    </section>
+    <section class="stage" id="issuance" aria-labelledby="issuance-title">
+      <div class="stage-copy">
+        <span class="role">ผู้ดูแล</span>
+        <h2 id="issuance-title">บันทึกการออกหนังสือในทะเบียนภายใน</h2>
+        <p>หลังออกหนังสือแล้ว ผู้ดูแลกรอกวันที่ออก รหัสหลักฐาน และยืนยันว่าได้ตรวจเอกสารแนบ ระบบตรวจแผนวันส่งอีกครั้งก่อนบันทึก</p>
+        <p>หนึ่งฉบับที่อนุมัติมีหนึ่งรายการในทะเบียน หากระบบยังยืนยันผลบันทึกไม่ได้ ให้เปิดทะเบียนดูรายการเดิมก่อนลองใหม่</p>
+        <a class="action" href="#planning"><span aria-hidden="true">←</span> กลับไปวางแผนวันส่ง</a>
+      </div>
+      <figure>
+        <a href="assets/issuance-1280.png" aria-label="เปิดภาพทะเบียนออกหนังสือขนาดเต็ม">
+          <picture><source media="(min-width: 760px)" srcset="assets/issuance-1280.png">
+            <img src="assets/issuance-390.png" alt="หน้าจอทดสอบแสดงวันที่ออกหนังสือ วันที่ส่งตามแผน และรหัสหลักฐานจำลองในทะเบียน" loading="lazy"></picture>
         </a>
         <figcaption>หน้าจอทดสอบ · แตะภาพเพื่อดูขนาดเต็ม</figcaption>
       </figure>
