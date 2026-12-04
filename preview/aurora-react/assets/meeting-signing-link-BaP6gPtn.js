@@ -1,0 +1,1 @@
+import{a7 as i}from"./index-D8GTi6Uj.js";import{a as e}from"./meeting-review-copy-D-Eo0eWO.js";const m="/app/documents/signing";function o(n){return i().ENABLE_WORD_PDF&&e(n)}const a={title:{th:"ยืนยันรายงานประชุม",en:"Confirm meeting minutes",zh:"确认会议纪要"}};export{o as a,m as b,a as m};
