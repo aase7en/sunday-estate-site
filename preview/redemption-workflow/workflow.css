@@ -114,5 +114,3 @@ figcaption { margin-top: .55rem; font-size: .83rem; }
   .stage { grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.5fr); align-items: stretch; }
   figure { border-top: 0; border-left: 1px solid var(--line); }
 }
-
-@media (min-width: 1150px) { .steps { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
