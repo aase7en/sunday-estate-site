@@ -21,7 +21,7 @@
     <header class="hero">
       <span class="demo-label">ข้อมูลจำลอง</span>
       <h1>หนังสือเตือนไถ่ถอน</h1>
-      <p>ไล่ดูหน้าจอศูนย์เอกสาร ตั้งแต่ตรวจข้อมูลสัญญา เก็บ PDF ฉบับอนุมัติ ไปจนถึงตรวจข้อมูลล่าสุดก่อนเตรียมออกหนังสือ</p>
+      <p>ไล่ดูหน้าจอศูนย์เอกสาร ตั้งแต่ตรวจข้อมูลสัญญา เก็บ PDF ฉบับอนุมัติ ไปจนถึงวางแผนวันส่งภายใน</p>
     </header>
     <nav class="steps" aria-label="ขั้นตอนเอกสาร">
       <a href="#facts"><span>01</span> ตรวจข้อมูล</a>
@@ -31,6 +31,7 @@
       <a href="#preflight"><span>05</span> ตรวจก่อนออก</a>
       <a href="#recipient"><span>06</span> ยืนยันผู้รับ</a>
       <a href="#relationship"><span>07</span> ผู้รับรายอื่น</a>
+      <a href="#planning"><span>08</span> วางแผนวันส่ง</a>
     </nav>
     <p id="position" class="sr-only" role="status"></p>
     <section class="stage" id="facts" aria-labelledby="facts-title">
@@ -130,12 +131,29 @@
         <h2 id="relationship-title">บันทึกกรณีผู้รับเป็นคนละรายกับคู่สัญญา</h2>
         <p>เลือกชื่อจากทะเบียนผู้ติดต่อ แล้วบันทึกความสัมพันธ์ วันที่มีผล และรหัสหลักฐานประกอบ ระบบผูกข้อมูลกับหนังสือฉบับที่กำลังตรวจ</p>
         <p>หลังเปลี่ยนผู้รับหรือกลับมาใช้คู่สัญญาเดิม ให้ตรวจชื่อและที่อยู่แล้วบันทึกผลยืนยันอีกครั้ง</p>
+        <a class="action" href="#planning">ต่อไป · วางแผนวันส่ง <span aria-hidden="true">→</span></a>
         <a class="action" href="#recipient"><span aria-hidden="true">←</span> กลับไปยืนยันผู้รับ</a>
       </div>
       <figure>
         <a href="assets/relationship-1280.png" aria-label="เปิดภาพหน้าบันทึกผู้รับรายอื่นขนาดเต็ม">
           <picture><source media="(min-width: 760px)" srcset="assets/relationship-1280.png">
             <img src="assets/relationship-390.png" alt="หน้าจอทดสอบแสดงการเลือกผู้รับรายอื่น พร้อมความสัมพันธ์ วันที่มีผล และรหัสหลักฐานจำลอง" loading="lazy"></picture>
+        </a>
+        <figcaption>หน้าจอทดสอบ · แตะภาพเพื่อดูขนาดเต็ม</figcaption>
+      </figure>
+    </section>
+    <section class="stage" id="planning" aria-labelledby="planning-title">
+      <div class="stage-copy">
+        <span class="role">ผู้ดูแล</span>
+        <h2 id="planning-title">วางแผนวันส่งภายใน</h2>
+        <p>บันทึกช่วงวันที่ที่ผู้รับผิดชอบตรวจแล้ว เลือกวันที่วางแผนส่ง และใส่รหัสหลักฐาน ระบบผูกแผนกับร่างที่อนุมัติ PDF ที่เก็บไว้ และข้อมูลผู้รับที่ยืนยันแล้ว</p>
+        <p>ถ้าข้อมูลผู้รับหรือเงื่อนไขของฉบับเปลี่ยน ระบบเก็บแผนเดิมไว้ให้ตรวจย้อนหลังและแสดงว่าต้องตรวจใหม่ ขั้นนี้เป็นการบันทึกแผนภายใน</p>
+        <a class="action" href="#relationship"><span aria-hidden="true">←</span> กลับไปตรวจผู้รับรายอื่น</a>
+      </div>
+      <figure>
+        <a href="assets/planning-1280.png" aria-label="เปิดภาพหน้าวางแผนวันส่งขนาดเต็ม">
+          <picture><source media="(min-width: 760px)" srcset="assets/planning-1280.png">
+            <img src="assets/planning-390.png" alt="หน้าจอทดสอบแสดงวันครบกำหนดในร่าง ช่วงวันที่ที่ตรวจแล้ว วันที่วางแผนส่ง และรหัสหลักฐานจำลอง" loading="lazy"></picture>
         </a>
         <figcaption>หน้าจอทดสอบ · แตะภาพเพื่อดูขนาดเต็ม</figcaption>
       </figure>
