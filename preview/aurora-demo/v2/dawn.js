@@ -7,6 +7,7 @@ poster.alt = ''
 poster.src = '../../sundi-engine/model-2.webp'
 canvas.hidden = true
 canvas.setAttribute('aria-hidden', 'true')
+let touring = false
 let button,
   renderer,
   pending = false,
@@ -49,7 +50,7 @@ function loop(ms) {
 }
 function refresh() {
   cancelAnimationFrame(frame)
-  if (!renderer || !button || faded || document.hidden) return
+  if (!renderer || !button || faded || document.hidden || touring) return
   paint(performance.now())
   if (!calm.matches) frame = requestAnimationFrame(loop)
 }
@@ -100,81 +101,6 @@ async function start() {
     pending = false
   }
 }
-// Only inspect the right edge after scrolling settles. Avoid layout reads per frame.
-let settleTimer
-function settle() {
-  clearTimeout(settleTimer)
-  settleTimer = setTimeout(place, 120)
-}
-function place() {
-  if (
-    !button ||
-    faded ||
-    document.hidden ||
-    button.matches(':focus-visible') ||
-    document.querySelector('dialog[open]')
-  )
-    return
-  button.style.translate = 'none'
-  const box = button.getBoundingClientRect()
-  if (!box.width) return
-  const top = Math.max(70, box.top - 200)
-  const near = (r) =>
-    r.left < box.right - 4 &&
-    r.right > box.left + 4 &&
-    r.bottom > top &&
-    r.top < box.bottom
-  const avoid = []
-  const seen = new Set()
-  const range = document.createRange()
-  for (let y = top; y < box.bottom; y += 9) {
-    for (const x of [box.left + 6, box.left + box.width / 2, box.right - 8]) {
-      for (const node of document.elementsFromPoint(x, y)) {
-        if (seen.has(node) || node === button || button.contains(node)) continue
-        seen.add(node)
-        if (
-          node.matches(
-            'button,a,input,select,textarea,[role="button"],[role="status"],canvas,svg',
-          )
-        ) {
-          const rect = node.getBoundingClientRect()
-          if (near(rect)) avoid.push(rect)
-        }
-        for (const child of node.childNodes) {
-          if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim())
-            continue
-          range.selectNodeContents(child)
-          for (const rect of range.getClientRects())
-            if (near(rect)) avoid.push(rect)
-        }
-      }
-    }
-  }
-  let best = 0,
-    min = Infinity
-  for (let dy = 0; box.top - dy >= top; dy += 4) {
-    const overlap = avoid.reduce(
-      (total, r) =>
-        total +
-        Math.max(
-          0,
-          Math.min(r.bottom, box.bottom - dy - 4) -
-            Math.max(r.top, box.top - dy + 4),
-        ),
-      0,
-    )
-    if (overlap < min) {
-      min = overlap
-      best = dy
-    }
-    if (!overlap) break
-  }
-  button.style.translate = '0 -' + best + 'px'
-}
-window.addEventListener('scroll', settle, { passive: true })
-window.addEventListener('resize', settle)
-window.addEventListener('load', settle)
-
 function sync() {
   const next = root.querySelector('button.v2-ai-launch[data-v2="chat"]')
   if (next === button) return
@@ -184,11 +110,11 @@ function sync() {
     return
   }
   button.classList.add('dawn')
-  settle()
   button.setAttribute('aria-label', 'SunDi · เปิดผู้ช่วย AI')
   button.setAttribute('aria-haspopup', 'dialog')
   button.replaceChildren(poster, canvas)
   previous = position()
+  if (previous <= 1) faded = false
   button.toggleAttribute('data-faded', faded)
   if (renderer) refresh()
   else if ('requestIdleCallback' in window)
@@ -238,3 +164,11 @@ canvas.addEventListener('webglcontextlost', (e) => {
 canvas.addEventListener('webglcontextrestored', start)
 new MutationObserver(sync).observe(root, { subtree: true, childList: true })
 sync()
+
+// The tour owns its own visible canvas. Suspend the hidden launcher until close.
+new MutationObserver(() => {
+  const open = !!document.querySelector('dialog.se-tour[open]')
+  if (open === touring) return
+  touring = open
+  refresh()
+}).observe(document.body, { childList: true, attributes: true, attributeFilter: ['open'], subtree: true })

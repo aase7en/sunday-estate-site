@@ -1,9 +1,9 @@
 .app-body > button.v2-ai-launch.dawn {
   position: fixed;
   right: max(12px, env(safe-area-inset-right));
-  bottom: calc(90px + env(safe-area-inset-bottom));
-  width: 60px;
-  height: 60px;
+  bottom: calc(94px + env(safe-area-inset-bottom));
+  width: 69px;
+  height: 69px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -44,8 +44,8 @@ body:has(
 }
 @media (min-width: 1024px) {
   .app-body > button.v2-ai-launch.dawn {
-    width: 74px;
-    height: 74px;
+    width: 85px;
+    height: 85px;
     bottom: 24px;
     right: 24px;
   }
