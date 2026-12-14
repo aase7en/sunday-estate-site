@@ -6034,7 +6034,13 @@ let Ki = null, It;
 function sc() {
   const e = document.querySelector("#sundi-tour-entry");
   e !== Ki && (Ki = e, It == null || It.unmount(), It = void 0, e && (It = ic(e), It.render(
-    /* @__PURE__ */ Z.jsx(Yd, { loans: e.hasAttribute("data-loans"), storageKey: "sundi.review.dashboard" })
+    /* @__PURE__ */ Z.jsx(
+      Yd,
+      {
+        loans: e.hasAttribute("data-loans"),
+        storageKey: "sundi.review.dashboard." + e.dataset.demo
+      }
+    )
   )));
 }
 new MutationObserver(sc).observe(document.querySelector("#app"), { childList: !0, subtree: !0 });

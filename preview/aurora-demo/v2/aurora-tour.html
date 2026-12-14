@@ -385,7 +385,7 @@ dialog::backdrop{background:#10132d62;backdrop-filter:blur(7px);-webkit-backdrop
     tiles.queue = '<article class="card panel queue" id="queue" data-widget="queue" tabindex="-1">' +
       cardHead('สัญญาที่ต้องติดตาม', actions.length + ' สัญญา ณ ' + d.formatDate(d.asOf), 'calendar', 'amber',
       '<a class="subtle text-data" href="#lending">ดูสัญญา ' + icon('arrow', 15) + '</a>') + queueMarkup(actions) + '</article>';
-    return moduleHeader('overview',{title:'ภาพรวมธุรกิจ',description:'',details:asOfBadge()+'<div id="sundi-tour-entry"></div>'}) +
+    return moduleHeader('overview',{title:'ภาพรวมธุรกิจ',description:'',details:asOfBadge()+'<div id="sundi-tour-entry" data-demo="'+escape(account)+'"></div>'}) +
       daily(latest) +
       '<section class="kpis" aria-label="ตัวชี้วัดภาพรวม ณ วันที่สรุป">' + cards.map(kpi).join('') + '</section>' + status +
       '<section class="analytics" aria-labelledby="analytics-title"><div class="analytics-head"><div><div class="analytics-label"><h2 id="analytics-title">วิเคราะห์พอร์ต</h2>' +
@@ -452,7 +452,7 @@ dialog::backdrop{background:#10132d62;backdrop-filter:blur(7px);-webkit-backdrop
   }
 
   function lending() {
-    return moduleHeader('lending',{title:'ปล่อยกู้ / ขายฝาก',description:'ติดตามยอดเงินต้น สัญญาที่เปิด และกำหนดชำระหรือไถ่ถอน',details:asOfBadge()+(xp.staff()?'<div id="sundi-tour-entry" data-loans></div>':'')}) +
+    return moduleHeader('lending',{title:'ปล่อยกู้ / ขายฝาก',description:'ติดตามยอดเงินต้น สัญญาที่เปิด และกำหนดชำระหรือไถ่ถอน',details:asOfBadge()+(xp.staff()?'<div id="sundi-tour-entry" data-demo="'+escape(account)+'" data-loans></div>':'')}) +
       '<div class="contract-tabs segments" role="tablist" aria-label="ประเภทสัญญา">' +
       Object.entries(d.labels).map(([key, name]) => '<button role="tab" type="button" id="tab-' + key + '" data-type="' + key +
       '" aria-controls="contract-panel" tabindex="' + (pref.type === key ? 0 : -1) + '" aria-selected="' + (pref.type === key) + '">' +
@@ -1064,7 +1064,7 @@ dialog::backdrop{background:#10132d62;backdrop-filter:blur(7px);-webkit-backdrop
 <link rel="stylesheet" href="dawn.css?v=193">
 <script type="module" src="dawn.js?v=193"></script>
 <link rel="stylesheet" href="tour.css?v=193">
-<script type="module" src="tour.js?v=194"></script>
+<script type="module" src="tour.js?v=194b"></script>
 <style>.module-intro:has(#sundi-tour-entry) .module-heading{padding-inline-start:12px}body:has(.se-tour[open]) #sundi-tour-entry{visibility:hidden}#sundi-tour-entry{margin-top:8px}#sundi-tour-entry button{font-size:13px;background:var(--paper);color:var(--accent);font-weight:600}</style>
 </head>
 <body>
