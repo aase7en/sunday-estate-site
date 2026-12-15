@@ -1,0 +1,32 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SunDi · คู่มือตามบทบาท</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#ede9ff,#f6f8ff 55%,#fff1df) fixed;color:#202548;font:16px/1.6 system-ui}
+main{max-width:650px;margin:4vh auto;padding:18px}header,article{display:flex;align-items:center;gap:14px}
+header img{width:76px}h1{font-size:clamp(21px,5vw,30px);margin:0}strong{color:#6240ad}
+section{margin-top:22px;padding:20px;border:1px solid #dedaf0;background:#ffffffed;border-radius:23px;box-shadow:0 12px 36px #4939800d}
+select,button{font:inherit;background:white;color:inherit;border:1px solid #dcd7f1;border-radius:13px;padding:10px;cursor:pointer}
+select{width:100%;margin:6px 0 16px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+[aria-pressed=true]{background:#6140bd;color:white}article{align-items:flex-start;margin-top:20px}article img{width:48px}
+article div{background:#f3f1ff;border-radius:4px 18px 18px;padding:12px;flex:1}p{margin:4px 0}small{display:block;margin-top:14px;color:#555a75}
+</style>
+<main><header><img src="../sundi-engine/model-2.webp" alt=""><div><strong>Sunday Estate · SunDi</strong><h1>คู่มือตามบทบาท</h1></div></header>
+<section><label>ลองเปลี่ยนบทบาท<select><option value="admin">ผู้ดูแล</option><option value="super">เจ้าหน้าที่</option><option value="user">สมาชิก</option><option value="unknown">ไม่ทราบบทบาท</option></select></label>
+<nav aria-label="หัวข้อ"><button>ความเป็นส่วนตัว</button><button>ทะเบียนสัญญา</button><button>สัญญาของฉัน</button><button>ตั้งค่า SunDi</button></nav>
+<article><img src="../sundi-engine/model-2.webp" alt=""><div><strong>SunDi · Sunday Estate</strong><p role="status"></p></div></article>
+<small>ผลทดสอบจากบัญชีจำลอง · ไม่มีการเรียก AI ภายนอกหรืออ่านข้อมูลลูกค้า</small></section></main>
+<script type="module">
+import {reveal} from './reply.js'
+const rows={"admin": ["ปิดแชตเพื่อล้างบทสนทนา หากเลือกจำชั่วคราว ให้กดล้างแชตหรือนำเครื่องหมายถูกออก", "เปิดทะเบียนสัญญา เลือกประเภทแล้วค้นหาด้วยเลขสัญญา หากไม่พบให้ตรวจตัวกรองสถานะ", null, "เปิดการตั้งค่า แล้วเลือกศูนย์ควบคุม SunDi เพื่อปรับการทักทายของบัญชีนี้ในเบราว์เซอร์นี้"], "super": ["ปิดแชตเพื่อล้างบทสนทนา หากเลือกจำชั่วคราว ให้กดล้างแชตหรือนำเครื่องหมายถูกออก", "เปิดทะเบียนสัญญา เลือกประเภทแล้วค้นหาด้วยเลขสัญญา หากไม่พบให้ตรวจตัวกรองสถานะ", null, null], "user": ["ปิดแชตเพื่อล้างบทสนทนา หากเลือกจำชั่วคราว ให้กดล้างแชตหรือนำเครื่องหมายถูกออก", null, "เปิดสัญญาของฉัน แล้วเลือกสัญญาที่ต้องการตรวจวันครบกำหนด", null], "unknown": [null, null, null, null]}, role=document.querySelector('select'),buttons=[...document.querySelectorAll('button')], line=document.querySelector('p')
+let selected=0,stop
+function update(){
+ stop?.()
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===selected)))
+ const answer=rows[role.value][selected]??'บทบาทนี้ไม่สามารถเปิดคู่มือหัวข้อนี้ได้'
+ line.setAttribute('aria-label',answer)
+ stop=reveal(line,answer)
+}
+role.onchange=update
+buttons.forEach((button,i)=>button.onclick=()=>{selected=i;update()})
+update()
+</script></html>
