@@ -1,0 +1,40 @@
+{
+  "name": "Sunday Estate — Demo Preview",
+  "short_name": "SE Preview",
+  "description": "Contract, land, and portfolio management for Sunday Estate Co., Ltd.",
+  "id": "/sunday-estate-site/preview/app-candidate/",
+  "start_url": "/sunday-estate-site/preview/app-candidate/",
+  "scope": "/sunday-estate-site/preview/app-candidate/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f6fe",
+  "theme_color": "#f7f6fe",
+  "lang": "th",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
